@@ -5,14 +5,14 @@ SysCloak: a Windows privacy utility that disables AI, ads, recommendations and s
 
 
 
-## Author
+## 👤 Author
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
 
-## Features
+## ✨ Features
 
 * Microsoft (Windows) options:
   * Copilot: disable Windows Copilot and the Copilot taskbar button
@@ -28,13 +28,13 @@ SysCloak: a Windows privacy utility that disables AI, ads, recommendations and s
 
 
 
-## User's Guide
+## ⚙️ User's Guide
 
 See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation and usage.
 
 
 
-## Statistics
+## 🛠️ Statistics
 
 ![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
 <br>
@@ -46,14 +46,20 @@ See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation a
 <br>
 ![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
-![status](https://img.shields.io/badge/status-in%20progress-orange) 
+![status](https://img.shields.io/badge/status-in%20progress-orange)
 <br>
 ![Downloads](https://img.shields.io/github/downloads/RemusRigo/SysCloak-VB.NET/total)
 
 
 
-## Roadmap
+## 🗺️ Roadmap
 
+* 2026-12-11: Add: Implement search for items in the ListView
+* 2026-12-11: Add: Display Selected items of Total items
+* 2026-12-10: Mod: Split lists into smaller ones / categories, so it can be easyer to manage
+* 2026-12-09: Add: more keys for AI / Privacy
+* 2026-12-08: Mod: Implement new UI & Skin
+* 2026-12-08: Mod: Implement new system ( List(Of RegOption) ) to build the ListView items with checkboxes and actions
 * 2026-12-06: Fix: IDE error for multiple frameworks
 * 2026-09-05: Add: Location And Sensors
 * 2026-09-04: Add: Microsoft Edge policies

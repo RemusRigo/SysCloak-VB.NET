@@ -22,9 +22,9 @@ Partial Class frmApps
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmApps))
-        Me.lvApps = New System.Windows.Forms.ListView()
-        Me.btnAppsRun = New System.Windows.Forms.Button()
+        Me.lvApps = New ctrlOptionList()
+        Me.btnAppsRun = New ctrlButton()
+        Me.pbActions = New ctrlProgressBar()
         Me.SuspendLayout()
         '
         'lvApps
@@ -32,12 +32,10 @@ Partial Class frmApps
         Me.lvApps.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lvApps.HideSelection = False
         Me.lvApps.Location = New System.Drawing.Point(1, 1)
         Me.lvApps.Name = "lvApps"
         Me.lvApps.Size = New System.Drawing.Size(673, 289)
         Me.lvApps.TabIndex = 0
-        Me.lvApps.UseCompatibleStateImageBehavior = False
         '
         'btnAppsRun
         '
@@ -48,21 +46,31 @@ Partial Class frmApps
         Me.btnAppsRun.TabIndex = 1
         Me.btnAppsRun.Text = "&Run"
         Me.btnAppsRun.UseVisualStyleBackColor = True
+        '
+        'pbActions
+        '
+        Me.pbActions.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pbActions.Location = New System.Drawing.Point(3, 292)
+        Me.pbActions.Name = "pbActions"
+        Me.pbActions.Size = New System.Drawing.Size(618, 20)
+        Me.pbActions.TabIndex = 2
       '
       'frmApps
       '
       Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(672, 313)
+        Me.Controls.Add(Me.pbActions)
         Me.Controls.Add(Me.btnAppsRun)
         Me.Controls.Add(Me.lvApps)
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
       Me.Name = "frmApps"
       Me.Text = "Microsoft"
         Me.ResumeLayout(False)
 
     End Sub
 
-    Friend WithEvents lvApps As ListView
-    Friend WithEvents btnAppsRun As Button
+    Friend WithEvents lvApps As ctrlOptionList
+    Friend WithEvents btnAppsRun As ctrlButton
+    Friend WithEvents pbActions As ctrlProgressBar
 End Class

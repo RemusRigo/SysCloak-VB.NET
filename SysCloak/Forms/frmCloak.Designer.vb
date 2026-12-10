@@ -18,107 +18,236 @@ Partial Class frmCloak
    Private components As System.ComponentModel.IContainer
 
    'NOTE: The following procedure is required by the Windows Form Designer
-   'It can be modified using the Windows Form Designer.  
+   'It can be modified using the Windows Form Designer.
    'Do not modify it using the code editor.
    <System.Diagnostics.DebuggerStepThrough()> _
    Private Sub InitializeComponent()
-      Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmCloak))
-        Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
-        Me.tsMain = New System.Windows.Forms.ToolStrip()
-        Me.tsBtnMS = New System.Windows.Forms.ToolStripButton()
-        Me.tsBtnApps = New System.Windows.Forms.ToolStripButton()
-        Me.tsBtnSep = New System.Windows.Forms.ToolStripSeparator()
-        Me.tsBtnAbout = New System.Windows.Forms.ToolStripButton()
-        Me.pnlPlaceholder = New System.Windows.Forms.Panel()
-        Me.tsMain.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'StatusStrip1
-        '
-        Me.StatusStrip1.Location = New System.Drawing.Point(0, 368)
-        Me.StatusStrip1.Name = "StatusStrip1"
-        Me.StatusStrip1.Padding = New System.Windows.Forms.Padding(1, 0, 12, 0)
-        Me.StatusStrip1.Size = New System.Drawing.Size(686, 22)
-        Me.StatusStrip1.TabIndex = 0
-        Me.StatusStrip1.Text = "StatusStrip1"
-        '
-        'tsMain
-        '
-        Me.tsMain.AutoSize = False
-        Me.tsMain.ImageScalingSize = New System.Drawing.Size(32, 32)
-        Me.tsMain.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.tsBtnMS, Me.tsBtnApps, Me.tsBtnSep, Me.tsBtnAbout})
-        Me.tsMain.Location = New System.Drawing.Point(0, 0)
-        Me.tsMain.Name = "tsMain"
-        Me.tsMain.Size = New System.Drawing.Size(686, 31)
-        Me.tsMain.TabIndex = 1
-        '
-        'tsBtnMS
-        '
-        Me.tsBtnMS.AutoSize = False
-        Me.tsBtnMS.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image
-        Me.tsBtnMS.Image = Global.SysCloak.My.Resources.Resources.Windows
-        Me.tsBtnMS.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
-        Me.tsBtnMS.ImageTransparentColor = System.Drawing.Color.Magenta
-        Me.tsBtnMS.Name = "tsBtnMS"
-        Me.tsBtnMS.Size = New System.Drawing.Size(40, 40)
-        Me.tsBtnMS.Text = "ToolStripButton1"
-        '
-        'tsBtnApps
-        '
-        Me.tsBtnApps.AutoSize = False
-        Me.tsBtnApps.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image
-        Me.tsBtnApps.Image = Global.SysCloak.My.Resources.Resources.Apps
-        Me.tsBtnApps.ImageTransparentColor = System.Drawing.Color.Magenta
-        Me.tsBtnApps.Name = "tsBtnApps"
-        Me.tsBtnApps.Size = New System.Drawing.Size(36, 33)
-        Me.tsBtnApps.Text = "ToolStripButton2"
-        '
-        'tsBtnSep
-        '
-        Me.tsBtnSep.Name = "tsBtnSep"
-        Me.tsBtnSep.Size = New System.Drawing.Size(6, 31)
-        '
-        'tsBtnAbout
-        '
-        Me.tsBtnAbout.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image
-        Me.tsBtnAbout.Image = CType(resources.GetObject("tsBtnAbout.Image"), System.Drawing.Image)
-        Me.tsBtnAbout.ImageTransparentColor = System.Drawing.Color.Magenta
-        Me.tsBtnAbout.Name = "tsBtnAbout"
-        Me.tsBtnAbout.Size = New System.Drawing.Size(36, 28)
-        Me.tsBtnAbout.Text = "ToolStripButton3"
-        '
-        'pnlPlaceholder
-        '
-        Me.pnlPlaceholder.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlPlaceholder.Location = New System.Drawing.Point(0, 31)
-        Me.pnlPlaceholder.Name = "pnlPlaceholder"
-        Me.pnlPlaceholder.Size = New System.Drawing.Size(686, 337)
-        Me.pnlPlaceholder.TabIndex = 2
-        '
-        'frmCloak
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(686, 390)
-        Me.Controls.Add(Me.pnlPlaceholder)
-        Me.Controls.Add(Me.tsMain)
-        Me.Controls.Add(Me.StatusStrip1)
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Name = "frmCloak"
-        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Cloak"
-        Me.tsMain.ResumeLayout(False)
-        Me.tsMain.PerformLayout()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+      StatusStrip = New StatusStrip()
+      pnlPlaceholder = New Panel()
+      pnlNav = New Panel()
+      btnDNS = New ctrlNavButton()
+      btnHosts = New ctrlNavButton()
+      pnlInfo = New ctrlCard()
+      picLogo = New PictureBox()
+      lblAppName = New Label()
+      lblVersion = New Label()
+      btnPrivacy = New ctrlNavButton()
+      btnAI = New ctrlNavButton()
+      pnlUser = New ctrlCard()
+      lblUserName = New Label()
+      lblPrivilegesIcon = New Label()
+      lblPrivileges = New Label()
+      swTheme = New ctrlThemeSwitch()
+      pnlNav.SuspendLayout()
+      pnlInfo.SuspendLayout()
+      CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
+      pnlUser.SuspendLayout()
+      SuspendLayout()
+      ' 
+      ' StatusStrip
+      ' 
+      StatusStrip.Location = New Point(0, 518)
+      StatusStrip.Name = "StatusStrip"
+      StatusStrip.Size = New Size(1000, 22)
+      StatusStrip.TabIndex = 0
+      StatusStrip.Text = "StatusStrip1"
+      ' 
+      ' pnlPlaceholder
+      ' 
+      pnlPlaceholder.Dock = DockStyle.Fill
+      pnlPlaceholder.Location = New Point(210, 0)
+      pnlPlaceholder.Name = "pnlPlaceholder"
+      pnlPlaceholder.Padding = New Padding(12)
+      pnlPlaceholder.Size = New Size(790, 518)
+      pnlPlaceholder.TabIndex = 2
+      ' 
+      ' pnlNav
+      ' 
+      pnlNav.Controls.Add(btnDNS)
+      pnlNav.Controls.Add(btnHosts)
+      pnlNav.Controls.Add(pnlInfo)
+      pnlNav.Controls.Add(btnPrivacy)
+      pnlNav.Controls.Add(btnAI)
+      pnlNav.Controls.Add(pnlUser)
+      pnlNav.Dock = DockStyle.Left
+      pnlNav.Location = New Point(0, 0)
+      pnlNav.Name = "pnlNav"
+      pnlNav.Size = New Size(210, 518)
+      pnlNav.TabIndex = 1
+      pnlNav.Tag = "nav"
+      ' 
+      ' btnDNS
+      ' 
+      btnDNS.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      btnDNS.FlatStyle = FlatStyle.Flat
+      btnDNS.Location = New Point(12, 218)
+      btnDNS.Name = "btnDNS"
+      btnDNS.Size = New Size(186, 38)
+      btnDNS.TabIndex = 5
+      btnDNS.Text = "&DNS"
+      ' 
+      ' btnHosts
+      ' 
+      btnHosts.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      btnHosts.FlatStyle = FlatStyle.Flat
+      btnHosts.Location = New Point(12, 176)
+      btnHosts.Name = "btnHosts"
+      btnHosts.Size = New Size(186, 38)
+      btnHosts.TabIndex = 4
+      btnHosts.Text = "&Hosts"
+      ' 
+      ' pnlInfo
+      ' 
+      pnlInfo.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      pnlInfo.Controls.Add(picLogo)
+      pnlInfo.Controls.Add(lblAppName)
+      pnlInfo.Controls.Add(lblVersion)
+      pnlInfo.Location = New Point(12, 5)
+      pnlInfo.Name = "pnlInfo"
+      pnlInfo.Size = New Size(186, 64)
+      pnlInfo.TabIndex = 0
+      ' 
+      ' picLogo
+      ' 
+      picLogo.Location = New Point(12, 12)
+      picLogo.Name = "picLogo"
+      picLogo.Size = New Size(40, 40)
+      picLogo.SizeMode = PictureBoxSizeMode.Zoom
+      picLogo.TabIndex = 0
+      picLogo.TabStop = False
+      ' 
+      ' lblAppName
+      ' 
+      lblAppName.AutoSize = True
+      lblAppName.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold)
+      lblAppName.Location = New Point(60, 11)
+      lblAppName.Name = "lblAppName"
+      lblAppName.Size = New Size(74, 21)
+      lblAppName.TabIndex = 1
+      lblAppName.Text = "SysCloak"
+      ' 
+      ' lblVersion
+      ' 
+      lblVersion.AutoSize = True
+      lblVersion.Font = New Font("Segoe UI", 8.25F)
+      lblVersion.Location = New Point(61, 35)
+      lblVersion.Name = "lblVersion"
+      lblVersion.Size = New Size(27, 13)
+      lblVersion.TabIndex = 2
+      lblVersion.Tag = "secondary"
+      lblVersion.Text = "v1.0"
+      ' 
+      ' btnPrivacy
+      ' 
+      btnPrivacy.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      btnPrivacy.FlatStyle = FlatStyle.Flat
+      btnPrivacy.Location = New Point(12, 92)
+      btnPrivacy.Name = "btnPrivacy"
+      btnPrivacy.Size = New Size(186, 38)
+      btnPrivacy.TabIndex = 1
+      btnPrivacy.Text = "&Privacy"
+      ' 
+      ' btnAI
+      ' 
+      btnAI.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      btnAI.FlatStyle = FlatStyle.Flat
+      btnAI.Location = New Point(12, 134)
+      btnAI.Name = "btnAI"
+      btnAI.Size = New Size(186, 38)
+      btnAI.TabIndex = 2
+      btnAI.Text = "&A.I."
+      ' 
+      ' pnlUser
+      ' 
+      pnlUser.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+      pnlUser.Controls.Add(lblUserName)
+      pnlUser.Controls.Add(lblPrivilegesIcon)
+      pnlUser.Controls.Add(lblPrivileges)
+      pnlUser.Controls.Add(swTheme)
+      pnlUser.Location = New Point(12, 454)
+      pnlUser.Name = "pnlUser"
+      pnlUser.Size = New Size(186, 60)
+      pnlUser.TabIndex = 3
+      ' 
+      ' lblUserName
+      ' 
+      lblUserName.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      lblUserName.AutoEllipsis = True
+      lblUserName.Font = New Font("Segoe UI Semibold", 9.75F, FontStyle.Bold)
+      lblUserName.Location = New Point(12, 11)
+      lblUserName.Name = "lblUserName"
+      lblUserName.Size = New Size(134, 19)
+      lblUserName.TabIndex = 0
+      lblUserName.Text = "User"
+      ' 
+      ' lblPrivilegesIcon
+      ' 
+      lblPrivilegesIcon.Location = New Point(12, 32)
+      lblPrivilegesIcon.Name = "lblPrivilegesIcon"
+      lblPrivilegesIcon.Size = New Size(14, 16)
+      lblPrivilegesIcon.TabIndex = 1
+      lblPrivilegesIcon.Tag = "secondary"
+      lblPrivilegesIcon.TextAlign = ContentAlignment.MiddleCenter
+      ' 
+      ' lblPrivileges
+      ' 
+      lblPrivileges.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+      lblPrivileges.AutoEllipsis = True
+      lblPrivileges.Font = New Font("Segoe UI", 8.25F)
+      lblPrivileges.Location = New Point(28, 32)
+      lblPrivileges.Name = "lblPrivileges"
+      lblPrivileges.Size = New Size(122, 16)
+      lblPrivileges.TabIndex = 2
+      lblPrivileges.Tag = "secondary"
+      lblPrivileges.Text = "Standard user"
+      ' 
+      ' swTheme
+      ' 
+      swTheme.AccessibleName = "Switch to dark theme"
+      swTheme.AccessibleRole = AccessibleRole.PushButton
+      swTheme.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+      swTheme.Location = New Point(150, 16)
+      swTheme.Name = "swTheme"
+      swTheme.Size = New Size(28, 28)
+      swTheme.TabIndex = 3
+      ' 
+      ' frmCloak
+      ' 
+      AutoScaleDimensions = New SizeF(7F, 15F)
+      AutoScaleMode = AutoScaleMode.Font
+      ClientSize = New Size(1000, 540)
+      Controls.Add(pnlPlaceholder)
+      Controls.Add(pnlNav)
+      Controls.Add(StatusStrip)
+      Margin = New Padding(4, 3, 4, 3)
+      MinimumSize = New Size(900, 520)
+      Name = "frmCloak"
+      StartPosition = FormStartPosition.CenterScreen
+      Text = "SysCloak"
+      pnlNav.ResumeLayout(False)
+      pnlInfo.ResumeLayout(False)
+      pnlInfo.PerformLayout()
+      CType(picLogo, ComponentModel.ISupportInitialize).EndInit()
+      pnlUser.ResumeLayout(False)
+      ResumeLayout(False)
+      PerformLayout()
 
-    End Sub
+   End Sub
 
-    Friend WithEvents StatusStrip1 As StatusStrip
-   Friend WithEvents tsMain As ToolStrip
-   Friend WithEvents tsBtnMS As ToolStripButton
-   Friend WithEvents tsBtnApps As ToolStripButton
-   Friend WithEvents tsBtnSep As ToolStripSeparator
-   Friend WithEvents tsBtnAbout As ToolStripButton
+   Friend WithEvents StatusStrip As StatusStrip
    Friend WithEvents pnlPlaceholder As Panel
+   Friend WithEvents pnlNav As Panel
+   Friend WithEvents pnlInfo As ctrlCard
+   Friend WithEvents picLogo As PictureBox
+   Friend WithEvents lblAppName As Label
+   Friend WithEvents lblVersion As Label
+   Friend WithEvents btnPrivacy As ctrlNavButton
+   Friend WithEvents btnAI As ctrlNavButton
+   Friend WithEvents pnlUser As ctrlCard
+   Friend WithEvents lblUserName As Label
+   Friend WithEvents lblPrivilegesIcon As Label
+   Friend WithEvents lblPrivileges As Label
+   Friend WithEvents swTheme As ctrlThemeSwitch
+   Friend WithEvents btnDNS As ctrlNavButton
+   Friend WithEvents btnHosts As ctrlNavButton
 End Class
