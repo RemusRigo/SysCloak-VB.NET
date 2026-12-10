@@ -26,7 +26,7 @@ Public Class ctrlNavButton
       End Set
    End Property
 
-   ''' <summary>Icon: one character of the Segoe MDL2 Assets font, for example ChrW(&amp;HEA18) (shield).</summary>
+   ''' <summary>Icon: one character of the Segoe MDL2 Assets font, for example Glyphs.Shield.</summary>
    <DefaultValue("")>
    Public Property Glyph As String
       Get

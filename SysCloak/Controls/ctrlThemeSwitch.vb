@@ -11,9 +11,6 @@ Imports System.Drawing.Drawing2D
 Public Class ctrlThemeSwitch
    Inherits Control
 
-   Private Const GlyphSun As Char = ChrW(&HE706)
-   Private Const GlyphMoon As Char = ChrW(&HE708)
-
    Private _checked As Boolean
    Private hover As Boolean
    Private ReadOnly tip As New ToolTip()
@@ -103,7 +100,7 @@ Public Class ctrlThemeSwitch
          End Using
       End If
 
-      TextRenderer.DrawText(g, If(_checked, GlyphSun, GlyphMoon), GlyphFont(12), ClientRectangle,
+      TextRenderer.DrawText(g, If(_checked, Glyphs.Sun, Glyphs.Moon), GlyphFont(12), ClientRectangle,
                             If(hover, t.Text, t.TextSecondary),
                             TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter Or TextFormatFlags.NoPrefix)
    End Sub

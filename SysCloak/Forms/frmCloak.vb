@@ -11,13 +11,6 @@ Public Class frmCloak
    ' System menu (title bar right-click / Alt+Space): custom command id, multiple of 16 and below &HF000
    Private Const SC_ABOUT As Integer = &H1000
 
-   ' Segoe MDL2 Assets icons
-   Private Const GlyphShield As Char = ChrW(&HEA18)
-   Private Const GlyphRobot As Char = ChrW(&HE99A)
-   Private Const GlyphContact As Char = ChrW(&HE77B)
-   Private Const GlyphGlobe As Char = ChrW(&HE774)
-   Private Const GlyphList As Char = ChrW(&HE8FD)
-
    Private Sub frmCloak_Load(sender As Object, e As EventArgs) Handles MyBase.Load
       ' Info card
       Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath)
@@ -26,22 +19,22 @@ Public Class frmCloak
       lblVersion.Text = $"{appVersion} · build {appBuild}"
 
       ' Navigation
-      btnPrivacy.Glyph = GlyphShield
-      btnAI.Glyph = GlyphRobot
-      btnHosts.Glyph = GlyphList
-      btnDNS.Glyph = GlyphGlobe
+      btnPrivacy.Glyph = Glyphs.Shield
+      btnAI.Glyph = Glyphs.Robot
+      btnHosts.Glyph = Glyphs.List
+      btnDNS.Glyph = Glyphs.Globe
 
       ' User card
       lblUserName.Text = Environment.UserName
       lblPrivilegesIcon.Font = GlyphFont(8.25F)
       If IsAppElevated() Then
-         lblPrivilegesIcon.Text = GlyphShield
+         lblPrivilegesIcon.Text = Glyphs.Shield
          lblPrivileges.Text = "Admin, elevated"
       ElseIf IsUserAdmin() Then
-         lblPrivilegesIcon.Text = GlyphShield
+         lblPrivilegesIcon.Text = Glyphs.Shield
          lblPrivileges.Text = "Admin, not elevated"
       Else
-         lblPrivilegesIcon.Text = GlyphContact
+         lblPrivilegesIcon.Text = Glyphs.Contact
          lblPrivileges.Text = "Standard user"
       End If
 
