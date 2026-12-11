@@ -17,8 +17,7 @@ Public Class ctrlButton
    Public Property CornerRadius As Integer = 6
 
    Public Sub New()
-      SetStyle(ControlStyles.AllPaintingInWmPaint Or ControlStyles.UserPaint Or
-               ControlStyles.OptimizedDoubleBuffer Or ControlStyles.ResizeRedraw, True)
+      SetStyle(ControlStyles.AllPaintingInWmPaint Or ControlStyles.UserPaint Or ControlStyles.OptimizedDoubleBuffer Or ControlStyles.ResizeRedraw, True)
       FlatStyle = FlatStyle.Flat
       FlatAppearance.BorderSize = 0
       Cursor = Cursors.Hand
